@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>모듈신뢰성 2026 연말 송년회</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Gowun Batang & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <style>
+    /* 기본 폰트 및 배경 설정 */
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #120B09;
+      font-family: 'Noto Sans KR', sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-serif-kr {
+      font-family: 'Gowun Batang', serif;
+    }
+    .font-sans-kr {
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+
+    /* 16:9 발표 무대 스케일링 래퍼 */
+    #stage-viewport {
+      width: 100vw;
+      height: calc(100vh - 68px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    #slide-scaler {
+      width: 1280px;
+      height: 720px;
+      transform-origin: center center;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      flex-shrink: 0;
+    }
+
+    /* 개별 슬라이드 전환 애니메이션 */
+    .slide-page {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px) scale(0.99);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+      overflow: hidden;
+    }
+    .slide-page.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      z-index: 10;
+    }
+
+    /* 퀴즈 이미지 페이드 전환 */
+    .quiz-img {
+      position: absolute;
+      inset: 24px;
+      width: calc(100% - 48px);
+      height: calc(100% - 48px);
+      object-fit: contain;
+      border-radius: 14px;
+      opacity: 0;
+      transform: scale(0.985);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+    .quiz-img.active {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* 정답 공개 시 배지 강조 애니메이션 */
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0; }
+      70% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .answer-pop {
+      animation: popIn 0.35s ease forwards;
+    }
+
+    /* 전체화면 모드일 때 하단 바 자동 숨김 옵션 */
+    body.is-fullscreen #stage-viewport {
+      height: 100vh;
+    }
+    body.is-fullscreen #control-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: auto;
+      min-width: min(92vw, 680px);
+      border-radius: 9999px;
+      opacity: 0.25;
+      transition: opacity 0.25s ease;
+      z-index: 50;
+    }
+    body.is-fullscreen #control-bar:hover {
+      opacity: 0.96;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between bg-[#120B09] text-[#FDF6EC]">
+
+  <!-- 발표 화면 영역 (16:9 자동 반응형 스케일) -->
+  <main id="stage-viewport">
+    <div id="slide-scaler">
+
+      <!-- ==================== SLIDE 1: 표지 ==================== -->
+      <section class="slide-page active" data-title="표지 · 2026 연말 송년회" style="background:#1F1310;padding:48px 64px;display:flex;align-items:center;justify-content:space-between;gap:56px;">
+        <div style="flex:1 1 0;display:flex;flex-direction:column;justify-content:center;">
+          <p class="font-sans-kr" style="font-size:20px;font-weight:700;color:#F2B84B;margin:0 0 20px 0;letter-spacing:0.08em;">
+            2026 모듈신뢰성
+          </p>
+          <h1 class="font-serif-kr" style="font-size:68px;font-weight:700;color:#FDF6EC;margin:0 0 24px 0;line-height:1.2;">
+            연말 송년회
+          </h1>
+          <p class="font-sans-kr" style="font-size:22px;font-weight:400;color:#E2D3C5;margin:0 0 36px 0;line-height:1.5;">
+            올 한 해를 돌아보고 함께 웃는 따뜻한 연말의 밤
+          </p>
+          <div style="width:72px;height:4px;background:#C4302B;border-radius:2px;"></div>
+        </div>
+        <div style="width:450px;height:600px;flex-shrink:0;display:flex;align-items:center;justify-content:center;">
+          <img
+            src="https://lh3.googleusercontent.com/gg/AJWXcNcIbVBGg3sO5tv82bL4h7ARZxHQjTXfIKyZ4Gs3yH9zopflxBiYsJL9QwzvIl1wg6egiHMNmgmUdkb-bKcu02uWurvC9SFkwDIG4JYB_diDSYbMFS4zy1DfNubf0t0xONh_SJTpuY412NsZW2hyAi3B2nf320RYnCfxvTvClXxYlRS0FQxvFUucbN90ZYZB8LffUe2Dkc8ufrJngIM0kJMfZHqjAv02ucO5ZPM0OaVMTu5F3ns3iwvWP_rw5WeqEo-xH9C2md3O119C3qNctNDbPwfYsZVbbg=s0"
+            onerror="this.src='https://placehold.co/450x600/2B1B17/F2B84B?text=2026+Year+End+Party'"
+            alt="모듈신뢰성 연말 송년회 초대장 일러스트"
+            style="width:100%;height:100%;object-fit:contain;border-radius:16px;"
+          />
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 2: 송년회 고사 시간표 ==================== -->
+      <section class="slide-page" data-title="송년회 고사 · 전체 시간표" style="background:#FDF6EC;padding:48px 64px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="border-bottom:3px solid #1F1310;padding-bottom:24px;display:flex;justify-content:space-between;align-items:flex-end;">
+          <div>
+            <p class="font-sans-kr" style="font-size:18px;font-weight:700;color:#C4302B;margin:0 0 10px 0;letter-spacing:0.06em;">
+              2026학년도 모듈신뢰성 연말 특별 평가
+            </p>
+            <h2 class="font-serif-kr" style="font-size:56px;font-weight:700;color:#1F1310;margin:0;line-height:1.15;">
+              송년회 고사
+            </h2>
+          </div>
+          <p class="font-sans-kr" style="font-size:20px;font-weight:500;color:#5C4940;margin:0;text-align:right;">
+            총 6교시 · 단체 대항전
+          </p>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;width:100%;">
+          <div style="background:#F4E8D6;border-radius:12px;padding:28px;">
+            <p class="font-sans-kr" style="font-size:18px;font-weight:700;color:#C4302B;margin:0 0 8px 0;">1교시</p>
+            <h3 class="font-serif-kr" style="font-size:28px;font-weight:700;color:#1F1310;margin:0;">OO 영역</h3>
+          </div>
+
+          <!-- 클릭 시 2교시 슬라이드로 바로 이동 -->
+          <button type="button" onclick="goToSlide(2)" class="text-left transition-transform hover:-translate-y-1 hover:shadow-md cursor-pointer" style="background:#F4E8D6;border-radius:12px;padding:28px;border:2px solid rgba(45,74,62,0.22);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <p class="font-sans-kr" style="font-size:18px;font-weight:700;color:#2D4A3E;margin:0;">2교시</p>
+              <i class="fa-solid fa-arrow-right text-[#2D4A3E] opacity-60 text-sm"></i>
+            </div>
+            <h3 class="font-serif-kr" style="font-size:28px;font-weight:700;color:#1F1310;margin:0;">검색 능력 영역</h3>
+          </button>
+
+          <!-- 클릭 시 3교시 슬라이드로 바로 이동 -->
+          <button type="button" onclick="goToSlide(4)" class="text-left transition-transform hover:-translate-y-1 hover:shadow-md cursor-pointer" style="background:#F4E8D6;border-radius:12px;padding:28px;border:2px solid rgba(196,48,43,0.22);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <p class="font-sans-kr" style="font-size:18px;font-weight:700;color:#C4302B;margin:0;">3교시</p>
+              <i class="fa-solid fa-arrow-right text-[#C4302B] opacity-60 text-sm"></i>
+            </div>
+            <h3 class="font-serif-kr" style="font-size:28px;font-weight:700;color:#1F1310;margin:0;">눈썰미 영역</h3>
+          </button>
+
+          <div style="background:#F4E8D6;border-radius:12px;padding:28px;">
+            <p class="font-sans-kr" style="font-size:18px;font-weight:700;color:#2D4A3E;margin:0 0 8px 0;">4교시</p>
+            <h3 class="font-serif-kr" style="font-size:28px;font-weight:700;color:#1F1310;margin:0;">OO 영역</h3>
+          </div>
+
+          <div style="background:#F4E8D6;border-radius:12px;padding:28px;">
+            <p class="font-sans-kr" style="font-size:18px;font-weight:700;color:#C4302B;margin:0 0 8px 0;">5교시</p>
+            <h3 class="font-serif-kr" style="font-size:28px;font-weight:700;color:#1F1310;margin:0;">OO 영역</h3>
+          </div>
+
+          <div style="background:#F4E8D6;border-radius:12px;padding:28px;">
+            <p class="font-sans-kr" style="font-size:18px;font-weight:700;color:#2D4A3E;margin:0 0 8px 0;">6교시</p>
+            <h3 class="font-serif-kr" style="font-size:28px;font-weight:700;color:#1F1310;margin:0;">OO 영역</h3>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid #D6C4AE;padding-top:20px;display:flex;justify-content:space-between;align-items:center;">
+          <p class="font-sans-kr" style="font-size:18px;font-weight:500;color:#5C4940;margin:0;">
+            ※ 수험생 유의사항: 모든 정답은 팀워크와 웃음에 있습니다. (준비된 교시 카드를 클릭하면 바로 이동합니다)
+          </p>
+          <p class="font-serif-kr" style="font-size:18px;font-weight:700;color:#1F1310;margin:0;">
+            모듈신뢰성 평가원
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 3: 2교시 검색 능력 영역 안내 ==================== -->
+      <section class="slide-page" data-title="2교시 · 검색 능력 영역 안내" style="background:#FDF6EC;padding:48px 64px;display:flex;align-items:center;gap:64px;">
+        <div style="width:420px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;border-right:2px solid #D6C4AE;padding-right:48px;">
+          <p class="font-sans-kr" style="font-size:20px;font-weight:700;color:#2D4A3E;margin:0 0 16px 0;letter-spacing:0.08em;">
+            제 2 교시
+          </p>
+          <h2 class="font-serif-kr" style="font-size:52px;font-weight:700;color:#1F1310;margin:0 0 24px 0;line-height:1.2;">
+            검색 능력<br />영역
+          </h2>
+          <div style="width:64px;height:4px;background:#2D4A3E;border-radius:2px;margin:0 0 28px 0;"></div>
+          <div style="display:flex;align-items:center;gap:16px;color:#2D4A3E;">
+            <i class="fa-solid fa-magnifying-glass" style="font-size:28px;"></i>
+            <p class="font-sans-kr" style="font-size:20px;font-weight:500;color:#5C4940;margin:0;">
+              더 높게? 더 낮게? 검색량 생존 대결
+            </p>
+          </div>
+        </div>
+
+        <div style="flex:1 1 0;display:flex;flex-direction:column;justify-content:center;gap:28px;">
+          <p class="font-sans-kr" style="font-size:18px;font-weight:700;color:#C4302B;margin:0;letter-spacing:0.06em;">
+            응시 안내 · 게임 규칙
+          </p>
+
+          <div style="display:flex;align-items:flex-start;gap:24px;padding-bottom:24px;border-bottom:1px solid #D6C4AE;">
+            <p class="font-serif-kr" style="font-size:36px;font-weight:700;color:#2D4A3E;margin:0;line-height:1.1;flex-shrink:0;">01</p>
+            <p class="font-sans-kr" style="font-size:24px;font-weight:500;color:#1F1310;margin:0;line-height:1.5;">
+              최근 30일간 네이버(모바일+PC)에서 검색량이 표시됩니다.
+            </p>
+          </div>
+
+          <div style="display:flex;align-items:flex-start;gap:24px;padding-bottom:24px;border-bottom:1px solid #D6C4AE;">
+            <p class="font-serif-kr" style="font-size:36px;font-weight:700;color:#2D4A3E;margin:0;line-height:1.1;flex-shrink:0;">02</p>
+            <p class="font-sans-kr" style="font-size:24px;font-weight:500;color:#1F1310;margin:0;line-height:1.5;">
+              1조부터 4조까지 돌아가며 검색량을 비교하여 더 높게 혹은 더 낮게를 외쳐주시면 됩니다.
+            </p>
+          </div>
+
+          <div style="display:flex;align-items:flex-start;gap:24px;">
+            <p class="font-serif-kr" style="font-size:36px;font-weight:700;color:#C4302B;margin:0;line-height:1.1;flex-shrink:0;">03</p>
+            <p class="font-sans-kr" style="font-size:24px;font-weight:500;color:#1F1310;margin:0;line-height:1.5;">
+              만약 틀리실 경우 그 조는 탈락이고, 마지막까지 살아남은 조가 우승하게 됩니다.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 4: 2교시 게임 링크 ==================== -->
+      <section class="slide-page" data-title="2교시 · 검색량 대결 시작" style="background:#FDF6EC;padding:48px 64px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;">
+        <p class="font-sans-kr" style="font-size:20px;font-weight:700;color:#2D4A3E;margin:0 0 18px 0;letter-spacing:0.08em;">
+          제 2 교시 · 검색 능력 영역
+        </p>
+        <h2 class="font-serif-kr" style="font-size:56px;font-weight:700;color:#1F1310;margin:0 0 20px 0;line-height:1.2;">
+          검색량 대결 시작하기
+        </h2>
+        <p class="font-sans-kr" style="font-size:22px;font-weight:400;color:#5C4940;margin:0 0 44px 0;">
+          아래 버튼을 클릭하여 게임 화면으로 이동해 주세요
+        </p>
+        <a
+          href="https://www.higherlowerkorea.com/games/google-search-volume/play?mode=classic"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="transition-transform hover:scale-105 active:scale-95 shadow-lg"
+          style="display:inline-flex;align-items:center;gap:14px;background:#2D4A3E;color:#FDF6EC;text-decoration:none;padding:22px 48px;border-radius:14px;font-size:24px;font-weight:700;margin:0 0 24px 0;"
+        >
+          <span>검색량 대결 페이지 열기</span>
+          <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:20px;"></i>
+        </a>
+        <a
+          href="https://www.higherlowerkorea.com/games/google-search-volume/play?mode=classic"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-[#2D4A3E] transition-colors"
+          style="font-size:18px;font-weight:500;color:#5C4940;text-decoration:underline;margin:0;"
+        >
+          https://www.higherlowerkorea.com/games/google-search-volume/play?mode=classic
+        </a>
+      </section>
+
+      <!-- ==================== SLIDE 5: 3교시 눈썰미 영역 안내 ==================== -->
+      <section class="slide-page" data-title="3교시 · 눈썰미 영역 안내" style="background:#FDF6EC;padding:48px 64px;display:flex;flex-direction:column;justify-content:space-between;">
+        <div style="border-bottom:3px solid #1F1310;padding-bottom:20px;display:flex;justify-content:space-between;align-items:flex-end;">
+          <div>
+            <p class="font-sans-kr" style="font-size:18px;font-weight:700;color:#C4302B;margin:0 0 8px 0;letter-spacing:0.08em;">
+              제 3 교시
+            </p>
+            <h2 class="font-serif-kr" style="font-size:52px;font-weight:700;color:#1F1310;margin:0;line-height:1.15;">
+              눈썰미 영역
+            </h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;color:#C4302B;">
+            <i class="fa-solid fa-eye" style="font-size:24px;"></i>
+            <p class="font-sans-kr" style="font-size:22px;font-weight:700;color:#1F1310;margin:0;">
+              선착순 4문제 정답 조 우승
+            </p>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:32px;align-items:center;width:100%;">
+          <div style="background:#F4E8D6;border-radius:14px;padding:36px 32px;flex:1 1 0;">
+            <i class="fa-solid fa-border-all" style="font-size:32px;color:#C4302B;margin:0 0 18px 0;"></i>
+            <p class="font-sans-kr" style="font-size:18px;font-weight:700;color:#C4302B;margin:0 0 10px 0;">
+              유형 01 · 총 4단계
+            </p>
+            <h3 class="font-serif-kr" style="font-size:32px;font-weight:700;color:#1F1310;margin:0 0 12px 0;">
+              모자이크 영화 포스터
+            </h3>
+            <p class="font-sans-kr" style="font-size:20px;font-weight:400;color:#5C4940;margin:0;line-height:1.5;">
+              1단계 고강도 모자이크에서 4단계까지 점차 선명
+            </p>
+          </div>
+
+          <div style="background:#F4E8D6;border-radius:14px;padding:36px 32px;flex:1 1 0;">
+            <i class="fa-solid fa-magnifying-glass-plus" style="font-size:32px;color:#2D4A3E;margin:0 0 18px 0;"></i>
+            <p class="font-sans-kr" style="font-size:18px;font-weight:700;color:#2D4A3E;margin:0 0 10px 0;">
+              유형 02 · 총 3단계
+            </p>
+            <h3 class="font-serif-kr" style="font-size:32px;font-weight:700;color:#1F1310;margin:0 0 12px 0;">
+              부분 확대 영화 포스터
+            </h3>
+            <p class="font-sans-kr" style="font-size:20px;font-weight:400;color:#5C4940;margin:0;line-height:1.5;">
+              포스터 일부 확대 후 단계별로 영역 확장
+            </p>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid #D6C4AE;padding-top:24px;display:flex;justify-content:space-between;gap:48px;">
+          <div style="flex:1 1 0;display:flex;align-items:flex-start;gap:18px;">
+            <p class="font-serif-kr" style="font-size:24px;font-weight:700;color:#2D4A3E;margin:0;flex-shrink:0;">
+              발언권
+            </p>
+            <p class="font-sans-kr" style="font-size:20px;font-weight:500;color:#1F1310;margin:0;line-height:1.45;">
+              조 이름을 외치며 먼저 손을 들면 발언권 획득
+            </p>
+          </div>
+
+          <div style="flex:1 1 0;display:flex;align-items:flex-start;gap:18px;">
+            <p class="font-serif-kr" style="font-size:24px;font-weight:700;color:#C4302B;margin:0;flex-shrink:0;">
+              주의사항
+            </p>
+            <p class="font-sans-kr" style="font-size:20px;font-weight:500;color:#1F1310;margin:0;line-height:1.45;">
+              오답 시 다른 조 발언 전까지 재도전 불가
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 6: 3교시 연습 문제 01 (모자이크) ==================== -->
+      <section class="slide-page interactive-quiz" data-title="3교시 연습 01 · 모자이크 (클릭 진행)" data-accent="#C4302B" style="background:#FDF6EC;padding:48px 64px;display:flex;align-items:center;gap:56px;">
+        <div style="width:380px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;border-right:2px solid #D6C4AE;padding-right:44px;height:100%;">
+          <div style="display:flex;align-items:center;gap:10px;margin:0 0 12px 0;">
+            <p class="quiz-label font-sans-kr" style="font-size:18px;font-weight:700;color:#C4302B;margin:0;letter-spacing:0.08em;">
+              제 3 교시 · 연습 문제 01
+            </p>
+          </div>
+          <h2 class="quiz-title font-serif-kr" style="font-size:48px;font-weight:700;color:#1F1310;margin:0 0 20px 0;line-height:1.2;">
+            모자이크<br />1단계
+          </h2>
+          <div class="quiz-progress" style="display:flex;gap:8px;margin:0 0 24px 0;">
+            <div class="progress-bar" style="flex:1 1 0;height:7px;background:#C4302B;border-radius:4px;transition:background 0.25s;"></div>
+            <div class="progress-bar" style="flex:1 1 0;height:7px;background:#D6C4AE;border-radius:4px;transition:background 0.25s;"></div>
+            <div class="progress-bar" style="flex:1 1 0;height:7px;background:#D6C4AE;border-radius:4px;transition:background 0.25s;"></div>
+            <div class="progress-bar" style="flex:1 1 0;height:7px;background:#D6C4AE;border-radius:4px;transition:background 0.25s;"></div>
+          </div>
+          <p class="quiz-desc font-sans-kr" style="font-size:20px;font-weight:500;color:#5C4940;margin:0 0 36px 0;line-height:1.5;min-height:60px;">
+            고강도 모자이크 단계 · 어떤 영화일까요?
+          </p>
+
+          <!-- 단계 조작 컨트롤 -->
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:10px;">
+              <button type="button" class="quiz-prev transition-opacity hover:brightness-95 active:scale-95" style="flex:1 1 0;padding:14px 16px;border-radius:12px;border:1.5px solid #D6C4AE;background:#F4E8D6;color:#5C4940;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+                <i class="fa-solid fa-chevron-left"></i>
+                <span>이전</span>
+              </button>
+              <button type="button" class="quiz-next transition-transform hover:brightness-110 active:scale-95 shadow-sm" style="flex:2 1 0;padding:14px 20px;border-radius:12px;border:none;background:#C4302B;color:#FDF6EC;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+                <span class="next-text">다음 단계</span>
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+            <button type="button" class="quiz-answer transition-colors hover:bg-[#C4302B]/10 active:scale-95" style="width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid #C4302B;background:transparent;color:#C4302B;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+              <i class="fa-solid fa-eye"></i>
+              <span>정답 바로 공개 (A)</span>
+            </button>
+            <p class="font-sans-kr" style="font-size:14px;color:#8C7769;margin:4px 0 0 0;">
+              ※ 포스터 클릭 또는 <kbd class="px-1.5 py-0.5 rounded bg-[#E9DAC5] text-[#5C4940] text-xs font-bold">Space</kbd> 로 다음 단계
+            </p>
+          </div>
+        </div>
+
+        <!-- 클릭 가능한 포스터 무대 -->
+        <div class="quiz-stage group" title="클릭하여 다음 단계로 이동" style="flex:1 1 0;height:624px;background:#F4E8D6;border-radius:18px;padding:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;">
+          <img class="quiz-img active" data-label="제 3 교시 · 연습 문제 01" data-title="모자이크<br>1단계" data-desc="고강도 모자이크 단계 · 어떤 영화일까요?" data-bar="1"
+            src="https://lh3.googleusercontent.com/gg-dl/AHiVA1l0AExCniXrjgiTvDawZ8sep3554LRSnsyczxWwK2NRkVExbeM1BMap6F4v3v5hp16jqHKoTkQ01TINf-wQ1VsalFo3KiwOOccW9CTiwWZG4uMeCPSX0h1SnTMuekFNIms47wIpw7PpsVUGvkagZRrf3uFkCAnFz6wlovEN53BMj-_htw"
+            onerror="this.src='https://placehold.co/500x700/F4E8D6/C4302B?text=Mosaic+Step+1'" alt="모자이크 영화 포스터 1단계" />
+          <img class="quiz-img" data-label="제 3 교시 · 연습 문제 01" data-title="모자이크<br>2단계" data-desc="색감과 구도가 조금씩 드러납니다" data-bar="2"
+            src="https://lh3.googleusercontent.com/gg-dl/AHiVA1lmrHztQdLZ7GTwknp-hQiw-6quwO0A_dh0H28kZMwmJsS2X4FNJ-osCfXZH0GdCXFoq9mp8K4YtcJ5jZGu2Yn1aCPd8_4m8WTNeAovwEab7gb4JEMJ517uDCYkW-ZKsT-3MN8e7-wdA6-b2H895_MJcrKziCL-TBh6iUWfXjHCJDe7zA"
+            onerror="this.src='https://placehold.co/500x700/F4E8D6/C4302B?text=Mosaic+Step+2'" alt="모자이크 영화 포스터 2단계" />
+          <img class="quiz-img" data-label="제 3 교시 · 연습 문제 01" data-title="모자이크<br>3단계" data-desc="인물의 윤곽이 보이기 시작합니다" data-bar="3"
+            src="https://lh3.googleusercontent.com/gg-dl/AHiVA1lelwaYyrHXTw_oam53yp88Xt115cvSSpWjLv8R_EfVr-Kn51FAptJvWHkvhGSoQil9rax8gec4awA0ci8aBmcZQXtHnLPnwdPQC760o-SgI_1P7hqzvd2M57IARrBnmqUacJb4nkw2im5XUHRRvKMWf2lRIgJiKByL-tcmk4uPSyVk"
+            onerror="this.src='https://placehold.co/500x700/F4E8D6/C4302B?text=Mosaic+Step+3'" alt="모자이크 영화 포스터 3단계" />
+          <img class="quiz-img" data-label="제 3 교시 · 연습 문제 01" data-title="모자이크<br>4단계" data-desc="마지막 힌트 · 조 이름을 외치고 손을 들어주세요" data-bar="4"
+            src="https://lh3.googleusercontent.com/gg-dl/AHiVA1kIMUrdscePsh3i8d1iTm6ndZ4kagPhEAr_s95YW1b95ceqjUnixPCc4YSRQJrkBP4ECjF815HEfPXY2klMNBM_dbN1dc9boYKIxAyutf2Ju2WHY2A-J1zzKthhqt9LDDv9-Xl4DyeZ5GpncIPZldH4iyDNP7p1tMttfl2xXrzLDP7lYw"
+            onerror="this.src='https://placehold.co/500x700/F4E8D6/C4302B?text=Mosaic+Step+4'" alt="모자이크 영화 포스터 4단계" />
+          <img class="quiz-img" data-label="연습 문제 01 · 정답 공개" data-title="베테랑" data-desc="모자이크 유형 연습 완료!" data-bar="4" data-is-answer="true"
+            src="https://lh3.googleusercontent.com/gg-dl/AHiVA1m1fRmSeimNbnewsCMboOyAvw_uYNrkXjUcPfJ60At71aWWrvs6WVzuVVhaY_FDaZUicl3XBSRtLHpjtzv4F97zqqDRjX552rsTHX5URnM8Dq8uYLnfAnz_NSSSpwyIItIwsGix6NXiDJfhW-OU6VJ6ZltW38vEncPYZU7chlqSQ8-pHA"
+            onerror="this.src='https://placehold.co/500x700/F4E8D6/C4302B?text=Answer+Veteran'" alt="연습 문제 1 정답 영화 베테랑 포스터" />
+
+          <!-- 우측 하단 클릭 안내 배지 -->
+          <div class="stage-hint absolute bottom-5 right-5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1F1310]/70 text-[#FDF6EC] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            클릭하여 다음 단계
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SLIDE 7: 3교시 연습 문제 02 (부분 확대) ==================== -->
+      <section class="slide-page interactive-quiz" data-title="3교시 연습 02 · 부분 확대 (클릭 진행)" data-accent="#2D4A3E" style="background:#FDF6EC;padding:48px 64px;display:flex;align-items:center;gap:56px;">
+        <!-- 클릭 가능한 포스터 무대 -->
+        <div class="quiz-stage group" title="클릭하여 다음 단계로 이동" style="flex:1 1 0;height:624px;background:#F4E8D6;border-radius:18px;padding:24px;display:flex;align-items:center;justify-content:center;cursor:pointer;position:relative;overflow:hidden;">
+          <img class="quiz-img active" data-label="제 3 교시 · 연습 문제 02" data-title="부분 확대<br>1단계" data-desc="초근접 확대 단계 · 어떤 영화일까요?" data-bar="1"
+            src="https://lh3.googleusercontent.com/gg-dl/AHiVA1m5L_q26WC2ja87zkAasFdMm98UZ5xlGlktDn1aR1b3gbyAF8qaNNl6QxRinYVJLWvSNzV3daSvtA76PVyG_174sjZvnWdSyg7uphmdglgfAoN9xExi9M6SW2svKqzW6AA159DxImVpCrtYBMRI373WeE_a9FJzczIqwr-vtPPqcNmghA"
+            onerror="this.src='https://placehold.co/500x700/F4E8D6/2D4A3E?text=Zoom+Step+1'" alt="부분 확대 영화 포스터 1단계" />
+          <img class="quiz-img" data-label="제 3 교시 · 연습 문제 02" data-title="부분 확대<br>2단계" data-desc="영역이 넓어지며 단서가 늘어납니다" data-bar="2"
+            src="https://lh3.googleusercontent.com/gg-dl/AHiVA1ni2QLS4AuhaOcmGvD1Bo_Mr4_u5zWUpgjY6H4J3vDgJ3mZrAz5DkZqHMKBYVktoIT5QwP8O4-5S51Ug9n-2-GDu80BZwR9SHjAclsNdcTGcYX-PcdITmsIIDxhOCl3gALUBLOaR3oj49CdLMfBSBfjX9NYBFOpmB5VQaaQJ87NZ8U_"
+            onerror="this.src='https://placehold.co/500x700/F4E8D6/2D4A3E?text=Zoom+Step+2'" alt="부분 확대 영화 포스터 2단계" />
+          <img class="quiz-img" data-label="제 3 교시 · 연습 문제 02" data-title="부분 확대<br>3단계" data-desc="마지막 힌트 · 조 이름을 외치고 손을 들어주세요" data-bar="3"
+            src="https://lh3.googleusercontent.com/gg-dl/AHiVA1lMIc9TRNM-FtBPRZv5zdMiMF6LitzeGLZb4CprgopoagAtBasKYS5Gz2sP6eBnep01lTiysRayS696I4SeMTAwTC8XO2g7nODmImFhlGAqHXQa6N65048fvNtohaJrOrZPhbYS-Y9FIgW4jYKDlJ8MQkOXkYW4MP2zNtjzitSYPegi"
+            onerror="this.src='https://placehold.co/500x700/F4E8D6/2D4A3E?text=Zoom+Step+3'" alt="부분 확대 영화 포스터 3단계" />
+          <img class="quiz-img" data-label="연습 문제 02 · 정답 공개" data-title="겨울왕국 2" data-desc="부분 확대 유형 연습 완료 · 본 게임 시작!" data-bar="3" data-is-answer="true"
+            src="https://lh3.googleusercontent.com/gg-dl/AHiVA1nAvyohaawhZn0qx04A5Yk6BZcdpIksmt_tnJg5qoNOWMCBHObAX2Jy1-96E9xRWabtyrnNT75HCsWrzmfISvV277nh_YPk8SLIUSj7GUdACNM8WzunHcjPNvbWIPUhvnC_dpcUXjYJ3pPGB67wL5yboXqgDmn0vG5K2iZTNknHtMBD7A"
+            onerror="this.src='https://placehold.co/500x700/F4E8D6/2D4A3E?text=Answer+Frozen+2'" alt="연습 문제 2 정답 영화 겨울왕국 2 포스터" />
+
+          <div class="stage-hint absolute bottom-5 right-5 px-3.5 py-1.5 rounded-full text-xs font-bold bg-[#1F1310]/70 text-[#FDF6EC] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            클릭하여 다음 단계
+          </div>
+        </div>
+
+        <div style="width:380px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;border-left:2px solid #D6C4AE;padding-left:44px;height:100%;">
+          <p class="quiz-label font-sans-kr" style="font-size:18px;font-weight:700;color:#2D4A3E;margin:0 0 12px 0;letter-spacing:0.08em;">
+            제 3 교시 · 연습 문제 02
+          </p>
+          <h2 class="quiz-title font-serif-kr" style="font-size:48px;font-weight:700;color:#1F1310;margin:0 0 20px 0;line-height:1.2;">
+            부분 확대<br />1단계
+          </h2>
+          <div class="quiz-progress" style="display:flex;gap:8px;margin:0 0 24px 0;">
+            <div class="progress-bar" style="flex:1 1 0;height:7px;background:#2D4A3E;border-radius:4px;transition:background 0.25s;"></div>
+            <div class="progress-bar" style="flex:1 1 0;height:7px;background:#D6C4AE;border-radius:4px;transition:background 0.25s;"></div>
+            <div class="progress-bar" style="flex:1 1 0;height:7px;background:#D6C4AE;border-radius:4px;transition:background 0.25s;"></div>
+          </div>
+          <p class="quiz-desc font-sans-kr" style="font-size:20px;font-weight:500;color:#5C4940;margin:0 0 36px 0;line-height:1.5;min-height:60px;">
+            초근접 확대 단계 · 어떤 영화일까요?
+          </p>
+
+          <!-- 단계 조작 컨트롤 -->
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;gap:10px;">
+              <button type="button" class="quiz-prev transition-opacity hover:brightness-95 active:scale-95" style="flex:1 1 0;padding:14px 16px;border-radius:12px;border:1.5px solid #D6C4AE;background:#F4E8D6;color:#5C4940;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+                <i class="fa-solid fa-chevron-left"></i>
+                <span>이전</span>
+              </button>
+              <button type="button" class="quiz-next transition-transform hover:brightness-110 active:scale-95 shadow-sm" style="flex:2 1 0;padding:14px 20px;border-radius:12px;border:none;background:#2D4A3E;color:#FDF6EC;font-size:17px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+                <span class="next-text">다음 단계</span>
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+            <button type="button" class="quiz-answer transition-colors hover:bg-[#2D4A3E]/10 active:scale-95" style="width:100%;padding:12px 16px;border-radius:12px;border:1.5px solid #2D4A3E;background:transparent;color:#2D4A3E;font-size:16px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;">
+              <i class="fa-solid fa-eye"></i>
+              <span>정답 바로 공개 (A)</span>
+            </button>
+            <p class="font-sans-kr" style="font-size:14px;color:#8C7769;margin:4px 0 0 0;">
+              ※ 포스터 클릭 또는 <kbd class="px-1.5 py-0.5 rounded bg-[#E9DAC5] text-[#5C4940] text-xs font-bold">Space</kbd> 로 다음 단계
+            </p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 하단 프레젠테이션 컨트롤 바 -->
+  <footer id="control-bar" class="h-[68px] w-full bg-[#1F1310]/95 border-t border-[#3B2822] px-4 sm:px-6 flex items-center justify-between gap-3">
+    <!-- 좌측: 목차 열기 & 현재 슬라이드 제목 -->
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="menu-btn" type="button" class="p-2.5 rounded-xl bg-[#2E1D18] hover:bg-[#3D2720] text-[#FDF6EC] transition-colors flex items-center gap-2 text-sm font-medium shrink-0" title="슬라이드 목차">
+        <i class="fa-solid fa-list-ul text-[#F2B84B]"></i>
+        <span class="hidden sm:inline">목차</span>
+      </button>
+      <span id="slide-title-display" class="text-sm text-[#E2D3C5] truncate hidden md:inline">
+        표지 · 2026 연말 송년회
+      </span>
+    </div>
+
+    <!-- 중앙: 이전 / 페이지 번호 / 다음 -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <button id="prev-slide-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#2E1D18] hover:bg-[#3D2720] text-[#FDF6EC] transition-colors text-sm font-bold flex items-center gap-1.5" title="이전 슬라이드 (←)">
+        <i class="fa-solid fa-arrow-left"></i>
+        <span class="hidden sm:inline">이전</span>
+      </button>
+
+      <div class="px-3.5 py-1.5 rounded-xl bg-[#120B09] border border-[#3B2822] text-sm font-bold tracking-wider text-[#F2B84B] min-w-[74px] text-center">
+        <span id="current-page-num">1</span> / <span id="total-page-num">7</span>
+      </div>
+
+      <button id="next-slide-btn" type="button" class="px-3.5 py-2 rounded-xl bg-[#C4302B] hover:bg-[#D63C36] text-[#FDF6EC] transition-colors text-sm font-bold flex items-center gap-1.5" title="다음 슬라이드 (→)">
+        <span class="hidden sm:inline">다음</span>
+        <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+
+    <!-- 우측: 단축키 안내 & 전체화면 토글 -->
+    <div class="flex items-center gap-2">
+      <button id="fullscreen-btn" type="button" class="p-2.5 rounded-xl bg-[#2E1D18] hover:bg-[#3D2720] text-[#FDF6EC] transition-colors flex items-center gap-2 text-sm font-medium" title="전체화면 발표 (F)">
+        <i id="fullscreen-icon" class="fa-solid fa-expand text-[#F2B84B]"></i>
+        <span class="hidden sm:inline">전체화면</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- 슬라이드 목차 모달 -->
+  <div id="toc-overlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#1F1310] border border-[#3B2822] rounded-2xl w-full max-w-md p-5 shadow-2xl">
+      <div class="flex items-center justify-between pb-3 mb-3 border-b border-[#3B2822]">
+        <h3 class="font-serif-kr text-xl font-bold text-[#FDF6EC]">슬라이드 목차</h3>
+        <button id="toc-close-btn" type="button" class="p-2 rounded-lg hover:bg-[#2E1D18] text-[#E2D3C5]">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="toc-list" class="flex flex-col gap-2 max-h-[60vh] overflow-y-auto"></div>
+      <p class="mt-4 pt-3 border-t border-[#3B2822] text-xs text-[#A8968A] leading-relaxed">
+        단축키: <strong class="text-[#FDF6EC]">← / →</strong> 슬라이드 이동 · <strong class="text-[#FDF6EC]">Space</strong> 퀴즈 다음 단계 · <strong class="text-[#FDF6EC]">A</strong> 정답 바로 공개 · <strong class="text-[#FDF6EC]">F</strong> 전체화면
+      </p>
+    </div>
+  </div>
+
+  <!-- 안내 토스트 메시지 (alert 대신 사용) -->
+  <div id="toast-box" class="fixed top-5 left-1/2 -translate-x-1/2 px-4 py-2.5 rounded-xl bg-[#1F1310] border border-[#F2B84B]/50 text-[#FDF6EC] text-sm font-medium shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50"></div>
+
+  <script>
+    /**
+     * 모듈신뢰성 2026 연말 송년회 웹 프레젠테이션 컨트롤러
+     * - 16:9 반응형 스케일링
+     * - 슬라이드 전환 (버튼, 키보드, 터치 스와이프, 목차 점프)
+     * - 인터랙티브 퀴즈 단계 전환 (클릭, Space, A키 정답 공개)
+     * - 전체화면 발표 모드
+     */
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide-page'));
+      const scaler = document.getElementById('slide-scaler');
+      const viewport = document.getElementById('stage-viewport');
+      const prevSlideBtn = document.getElementById('prev-slide-btn');
+      const nextSlideBtn = document.getElementById('next-slide-btn');
+      const currentPageEl = document.getElementById('current-page-num');
+      const totalPageEl = document.getElementById('total-page-num');
+      const slideTitleEl = document.getElementById('slide-title-display');
+      const fullscreenBtn = document.getElementById('fullscreen-btn');
+      const fullscreenIcon = document.getElementById('fullscreen-icon');
+      const menuBtn = document.getElementById('menu-btn');
+      const tocOverlay = document.getElementById('toc-overlay');
+      const tocCloseBtn = document.getElementById('toc-close-btn');
+      const tocList = document.getElementById('toc-list');
+      const toastBox = document.getElementById('toast-box');
+
+      let currentSlideIndex = 0;
+      const quizControllers = new Map();
+      let toastTimer = null;
+
+      totalPageEl.textContent = slides.length;
+
+      /** 화면 상단에 짧은 알림 토스트를 표시합니다. */
+      function showToast(message) {
+        toastBox.textContent = message;
+        toastBox.style.opacity = '1';
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastBox.style.opacity = '0';
+        }, 2200);
+      }
+
+      /** 1280x720 슬라이드를 현재 화면 크기에 맞춰 비율 손상 없이 자동 스케일링합니다. */
+      function resizeStage() {
+        const padding = document.body.classList.contains('is-fullscreen') ? 16 : 32;
+        const availW = Math.max(viewport.clientWidth - padding, 280);
+        const availH = Math.max(viewport.clientHeight - padding, 160);
+        const scale = Math.min(availW / 1280, availH / 720);
+        scaler.style.transform = 'scale(' + scale + ')';
+      }
+
+      /** 지정한 인덱스의 슬라이드로 이동합니다. */
+      function goToSlide(index) {
+        const target = Math.max(0, Math.min(index, slides.length - 1));
+        currentSlideIndex = target;
+
+        slides.forEach(function (slide, idx) {
+          slide.classList.toggle('active', idx === currentSlideIndex);
+        });
+
+        currentPageEl.textContent = currentSlideIndex + 1;
+        slideTitleEl.textContent = slides[currentSlideIndex].getAttribute('data-title') || '';
+
+        prevSlideBtn.style.opacity = currentSlideIndex === 0 ? '0.45' : '1';
+        nextSlideBtn.style.opacity = currentSlideIndex === slides.length - 1 ? '0.45' : '1';
+
+        updateTocHighlight();
+      }
+      window.goToSlide = goToSlide;
+
+      /** 목차 목록 생성 및 현재 페이지 강조 */
+      function buildToc() {
+        tocList.innerHTML = '';
+        slides.forEach(function (slide, idx) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'toc-item w-full text-left px-3.5 py-2.5 rounded-xl flex items-center gap-3 transition-colors text-sm';
+          btn.innerHTML =
+            '<span class="w-6 h-6 rounded-lg bg-[#2E1D18] text-[#F2B84B] font-bold text-xs flex items-center justify-center shrink-0">' +
+            (idx + 1) +
+            '</span>' +
+            '<span class="truncate font-medium">' +
+            (slide.getAttribute('data-title') || '슬라이드 ' + (idx + 1)) +
+            '</span>';
+          btn.addEventListener('click', function () {
+            goToSlide(idx);
+            closeToc();
+          });
+          tocList.appendChild(btn);
+        });
+        updateTocHighlight();
+      }
+
+      function updateTocHighlight() {
+        const items = tocList.querySelectorAll('.toc-item');
+        items.forEach(function (item, idx) {
+          if (idx === currentSlideIndex) {
+            item.classList.add('bg-[#C4302B]', 'text-[#FDF6EC]');
+            item.classList.remove('hover:bg-[#2E1D18]', 'text-[#E2D3C5]');
+          } else {
+            item.classList.remove('bg-[#C4302B]', 'text-[#FDF6EC]');
+            item.classList.add('hover:bg-[#2E1D18]', 'text-[#E2D3C5]');
+          }
+        });
+      }
+
+      function openToc() {
+        tocOverlay.classList.remove('hidden');
+        tocOverlay.classList.add('flex');
+      }
+      function closeToc() {
+        tocOverlay.classList.add('hidden');
+        tocOverlay.classList.remove('flex');
+      }
+
+      /** 인터랙티브 퀴즈 슬라이드 초기화 */
+      function initQuizzes() {
+        const quizSlides = document.querySelectorAll('.interactive-quiz');
+
+        quizSlides.forEach(function (slide) {
+          const imgs = Array.from(slide.querySelectorAll('.quiz-img'));
+          const bars = Array.from(slide.querySelectorAll('.progress-bar'));
+          const labelEl = slide.querySelector('.quiz-label');
+          const titleEl = slide.querySelector('.quiz-title');
+          const descEl = slide.querySelector('.quiz-desc');
+          const stageEl = slide.querySelector('.quiz-stage');
+          const stageHint = slide.querySelector('.stage-hint');
+          const prevBtn = slide.querySelector('.quiz-prev');
+          const nextBtn = slide.querySelector('.quiz-next');
+          const nextText = slide.querySelector('.next-text');
+          const answerBtn = slide.querySelector('.quiz-answer');
+          const accentColor = slide.getAttribute('data-accent') || '#C4302B';
+
+          let currentStep = 0;
+          const lastStep = imgs.length - 1;
+
+          function renderStep(step) {
+            currentStep = Math.max(0, Math.min(step, lastStep));
+            const activeImg = imgs[currentStep];
+
+            imgs.forEach(function (img, idx) {
+              img.classList.toggle('active', idx === currentStep);
+            });
+
+            labelEl.textContent = activeImg.getAttribute('data-label') || '';
+            titleEl.innerHTML = activeImg.getAttribute('data-title') || '';
+            descEl.textContent = activeImg.getAttribute('data-desc') || '';
+
+            const isAnswer = activeImg.getAttribute('data-is-answer') === 'true';
+            titleEl.style.fontSize = isAnswer ? '56px' : '48px';
+            titleEl.classList.remove('answer-pop');
+            if (isAnswer) {
+              void titleEl.offsetWidth;
+              titleEl.classList.add('answer-pop');
+            }
+
+            const filledBars = parseInt(activeImg.getAttribute('data-bar') || '1', 10);
+            bars.forEach(function (bar, idx) {
+              bar.style.background = idx < filledBars ? accentColor : '#D6C4AE';
+            });
+
+            prevBtn.style.opacity = currentStep === 0 ? '0.45' : '1';
+            if (currentStep === lastStep) {
+              nextText.textContent = '처음으로';
+              if (stageHint) stageHint.textContent = '정답 공개 완료';
+            } else if (currentStep === lastStep - 1) {
+              nextText.textContent = '정답 공개';
+              if (stageHint) stageHint.textContent = '클릭하여 정답 공개';
+            } else {
+              nextText.textContent = '다음 단계';
+              if (stageHint) stageHint.textContent = '클릭하여 다음 단계';
+            }
+          }
+
+          const controller = {
+            next: function () {
+              if (currentStep < lastStep) {
+                renderStep(currentStep + 1);
+                return true;
+              }
+              return false;
+            },
+            prev: function () {
+              if (currentStep > 0) {
+                renderStep(currentStep - 1);
+                return true;
+              }
+              return false;
+            },
+            revealAnswer: function () {
+              renderStep(lastStep);
+            },
+            reset: function () {
+              renderStep(0);
+            }
+          };
+
+          quizControllers.set(slide, controller);
+
+          // 포스터 영역 클릭 시 다음 단계로 이동
+          stageEl.addEventListener('click', function () {
+            if (currentStep < lastStep) {
+              renderStep(currentStep + 1);
+            }
+          });
+
+          prevBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            controller.prev();
+          });
+
+          nextBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            if (currentStep < lastStep) {
+              renderStep(currentStep + 1);
+            } else {
+              renderStep(0);
+            }
+          });
+
+          answerBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            controller.revealAnswer();
+          });
+
+          renderStep(0);
+        });
+      }
+
+      /** 전체화면 전환 */
+      function toggleFullscreen() {
+        try {
+          if (!document.fullscreenElement) {
+            if (document.documentElement.requestFullscreen) {
+              document.documentElement.requestFullscreen().catch(function () {
+                showToast('현재 미리보기 환경에서는 전체화면이 제한될 수 있습니다.');
+              });
+            } else {
+              showToast('이 브라우저에서는 전체화면 API를 지원하지 않습니다.');
+            }
+          } else {
+            document.exitFullscreen();
+          }
+        } catch (err) {
+          showToast('전체화면 전환을 실행할 수 없습니다.');
+        }
+      }
+
+      document.addEventListener('fullscreenchange', function () {
+        const isFs = Boolean(document.fullscreenElement);
+        document.body.classList.toggle('is-fullscreen', isFs);
+        fullscreenIcon.className = isFs
+          ? 'fa-solid fa-compress text-[#F2B84B]'
+          : 'fa-solid fa-expand text-[#F2B84B]';
+        setTimeout(resizeStage, 50);
+      });
+
+      // 버튼 이벤트 연결
+      prevSlideBtn.addEventListener('click', function () {
+        goToSlide(currentSlideIndex - 1);
+      });
+      nextSlideBtn.addEventListener('click', function () {
+        goToSlide(currentSlideIndex + 1);
+      });
+      fullscreenBtn.addEventListener('click', toggleFullscreen);
+      menuBtn.addEventListener('click', openToc);
+      tocCloseBtn.addEventListener('click', closeToc);
+      tocOverlay.addEventListener('click', function (e) {
+        if (e.target === tocOverlay) closeToc();
+      });
+
+      // 키보드 단축키 지원
+      document.addEventListener('keydown', function (e) {
+        if (!tocOverlay.classList.contains('hidden')) {
+          if (e.key === 'Escape') closeToc();
+          return;
+        }
+
+        const activeSlide = slides[currentSlideIndex];
+        const quizCtrl = quizControllers.get(activeSlide);
+
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goToSlide(currentSlideIndex + 1);
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goToSlide(currentSlideIndex - 1);
+        } else if (e.key === ' ') {
+          e.preventDefault();
+          if (quizCtrl) {
+            // 퀴즈 슬라이드에서는 Space로 다음 단계 진행, 마지막 단계면 다음 슬라이드로 이동
+            const moved = quizCtrl.next();
+            if (!moved && currentSlideIndex < slides.length - 1) {
+              goToSlide(currentSlideIndex + 1);
+            }
+          } else {
+            goToSlide(currentSlideIndex + 1);
+          }
+        } else if (e.key.toLowerCase() === 'a' && quizCtrl) {
+          e.preventDefault();
+          quizCtrl.revealAnswer();
+        } else if (e.key.toLowerCase() === 'f') {
+          e.preventDefault();
+          toggleFullscreen();
+        }
+      });
+
+      // 모바일·태블릿 좌우 스와이프 지원
+      let touchStartX = 0;
+      let touchStartY = 0;
+      viewport.addEventListener('touchstart', function (e) {
+        if (e.touches.length === 1) {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      viewport.addEventListener('touchend', function (e) {
+        if (e.changedTouches.length === 1) {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+            if (dx < 0) goToSlide(currentSlideIndex + 1);
+            else goToSlide(currentSlideIndex - 1);
+          }
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', resizeStage);
+
+      // 초기 실행
+      initQuizzes();
+      buildToc();
+      goToSlide(0);
+      resizeStage();
+    })();
+  </script>
+</body>
+</html>
